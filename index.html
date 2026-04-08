@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solar System Atlas</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./data/solar-system-atlas.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Orbital Atlas</p>
+          <h1>Solar System Atlas</h1>
+          <p class="hero-summary" id="hero-summary"></p>
+          <div class="hero-note" id="hero-note"></div>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </header>
+
+      <section class="controls-panel">
+        <label class="field field-search">
+          <span>Search bodies</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Try Titan, Moon, Pluto, or S/2004 S24"
+          />
+        </label>
+
+        <label class="field">
+          <span>View</span>
+          <select id="system-select"></select>
+        </label>
+
+        <label class="field">
+          <span>Body Type</span>
+          <select id="kind-select"></select>
+        </label>
+
+        <label class="field">
+          <span>Sort</span>
+          <select id="sort-select"></select>
+        </label>
+
+        <button class="ghost-button" id="reset-button" type="button">
+          Reset
+        </button>
+      </section>
+
+      <main class="atlas-layout">
+        <aside class="systems-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Systems</p>
+              <h2>Navigate</h2>
+            </div>
+          </div>
+          <div class="systems-list" id="systems-list"></div>
+        </aside>
+
+        <section class="results-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Browse</p>
+              <h2 id="results-heading">Loading atlas</h2>
+            </div>
+            <p class="panel-caption" id="results-caption"></p>
+          </div>
+          <section class="space-panel">
+            <div class="panel-heading panel-heading-tight">
+              <div>
+                <p class="panel-label">3D Space</p>
+                <h2 id="space-heading">Orbital scene</h2>
+              </div>
+              <div class="space-toolbar">
+                <label class="field compact-field">
+                  <span>Spacing</span>
+                  <select id="space-scale-select">
+                    <option value="readable">Readable</option>
+                    <option value="spread">Spread out</option>
+                  </select>
+                </label>
+                <button class="ghost-button" id="space-focus-button" type="button">
+                  Open selected system
+                </button>
+                <button class="ghost-button" id="space-reset-camera-button" type="button">
+                  Reset camera
+                </button>
+              </div>
+            </div>
+            <p class="panel-caption" id="space-caption"></p>
+            <div class="space-stage" id="space-stage">
+              <canvas
+                id="space-canvas"
+                width="1200"
+                height="720"
+                aria-label="Interactive three-dimensional orbital scene"
+              ></canvas>
+              <div class="space-hud">
+                <span>Drag to orbit</span>
+                <span>Scroll to zoom</span>
+                <span>Click a body to select it</span>
+              </div>
+            </div>
+          </section>
+          <div class="results-content" id="results-content"></div>
+        </section>
+
+        <aside class="detail-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-label">Spotlight</p>
+              <h2 id="detail-heading">Choose a world</h2>
+            </div>
+          </div>
+          <div class="detail-content" id="detail-content"></div>
+        </aside>
+      </main>
+
+      <footer class="sources-panel" id="sources-panel"></footer>
+    </div>
+  </body>
+</html>
