@@ -1,5 +1,7 @@
 # GitHub Setup
 
+This folder is the GitHub-ready copy of the atlas. It already includes the known star systems feature.
+
 ## Create a repository
 
 From inside this folder, run:
@@ -41,6 +43,15 @@ These files and folders should stay together in the repository:
 - `README.md`
 
 The built atlas data already lives in `data/solar-system-atlas.js`, so GitHub Pages can serve the site directly without a build step.
+
+## If You Are Updating An Existing Live Site
+
+If your live GitHub Pages site is missing the known star systems section, make sure the updated versions of these files are included in the upload:
+
+- `app.js`
+- `styles.css`
+
+Those two files contain the star-system cards, the selectable detail panel, and the planet-roster styling.
 
 ## What Stays Local
 

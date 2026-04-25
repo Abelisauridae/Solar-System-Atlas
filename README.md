@@ -3,7 +3,9 @@
 Static solar system atlas for browsing planets, Pluto, and all currently listed planetary moons from official public sources.
 
 This first pass uses official JPL and USGS tables for the data bundle, then generates procedural sphere artwork so every body has an immediate visual even when no official portrait or basemap has been wired in yet.
-It also includes a dependency-free interactive 3D orbital scene in the browser for solar-system and per-system viewing.
+It also includes a dependency-free interactive 3D orbital scene in the browser for solar-system and per-system viewing, plus a curated known-star-systems section with exoplanet rosters for selected nearby systems.
+
+This folder is the GitHub-ready copy intended for upload and publishing.
 
 ## Open the atlas
 
@@ -18,6 +20,7 @@ Open `index.html` in a browser. The app loads a local JavaScript bundle, so it d
 - USGS / IAU naming descriptions where available
 - procedural visuals for universal coverage across every body
 - interactive 3D space view with draggable camera, zoom, and body selection
+- known star systems section with curated planet lists for systems such as Alpha Centauri, Barnard's Star, Epsilon Eridani, Epsilon Indi, Tau Ceti, and TRAPPIST-1
 
 ## Rebuild the data bundle
 
