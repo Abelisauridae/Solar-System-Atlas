@@ -45,6 +45,7 @@ const state = {
   search: "",
   spaceScale: "readable",
   selectedId: data.metadata.default_selection_id,
+  selectedStarSystemId: "alpha-centauri",
 };
 
 const SYSTEM_THEME = {
@@ -250,6 +251,197 @@ const MOON_SYSTEM_VISUALS = {
     texture: "cratered",
   },
 };
+
+const KNOWN_STAR_SYSTEMS = [
+  {
+    id: "solar-system",
+    name: "Solar System",
+    distance: "0 light-years",
+    type: "single-star system",
+    note: "Our home system around the Sun and the main focus of this atlas.",
+    caveat:
+      "This roster lists the eight recognized planets around the Sun. Pluto remains part of the atlas elsewhere as a dwarf planet.",
+    source_urls: ["https://science.nasa.gov/solar-system/"],
+    planets: [
+      { name: "Mercury", status: "recognized", detail: "Inner rocky planet" },
+      { name: "Venus", status: "recognized", detail: "Inner rocky planet" },
+      { name: "Earth", status: "recognized", detail: "Inner rocky planet" },
+      { name: "Mars", status: "recognized", detail: "Inner rocky planet" },
+      { name: "Jupiter", status: "recognized", detail: "Gas giant" },
+      { name: "Saturn", status: "recognized", detail: "Gas giant" },
+      { name: "Uranus", status: "recognized", detail: "Ice giant" },
+      { name: "Neptune", status: "recognized", detail: "Ice giant" },
+    ],
+  },
+  {
+    id: "alpha-centauri",
+    name: "Alpha Centauri",
+    distance: "about 4.4 light-years",
+    type: "triple-star system",
+    note: "Nearest stellar neighbor, including Alpha Centauri A, Alpha Centauri B, and Proxima Centauri.",
+    caveat:
+      "In the NASA Exoplanet Archive overview checked on April 25, 2026, Proxima Cen c and alf Cen A b are candidates, while alf Cen B b is flagged there as a false positive.",
+    source_urls: ["https://exoplanetarchive.ipac.caltech.edu/overview/Alpha%20Centauri"],
+    planets: [
+      {
+        name: "Proxima Cen b",
+        status: "confirmed",
+        detail: "Proxima Centauri / radial velocity / 2016",
+      },
+      {
+        name: "Proxima Cen d",
+        status: "confirmed",
+        detail: "Proxima Centauri / radial velocity / 2025",
+      },
+      {
+        name: "Proxima Cen c",
+        status: "candidate",
+        detail: "Proxima Centauri / radial velocity / 2020",
+      },
+      {
+        name: "alf Cen A b",
+        status: "candidate",
+        detail: "Alpha Centauri A / imaging / 2021",
+      },
+    ],
+  },
+  {
+    id: "barnards-star",
+    name: "Barnard's Star",
+    distance: "about 6.0 light-years",
+    type: "red-dwarf system",
+    note: "A faint nearby system famous for its exceptionally fast apparent motion across the sky.",
+    source_urls: ["https://exoplanetarchive.ipac.caltech.edu/overview/barnard%27s%20star"],
+    planets: [
+      { name: "Barnard b", status: "confirmed", detail: "Radial velocity / 2024" },
+      { name: "Barnard c", status: "confirmed", detail: "Radial velocity / 2025" },
+      { name: "Barnard d", status: "confirmed", detail: "Radial velocity / 2025" },
+      { name: "Barnard e", status: "confirmed", detail: "Radial velocity / 2025" },
+    ],
+  },
+  {
+    id: "wolf-359",
+    name: "Wolf 359",
+    distance: "about 7.9 light-years",
+    type: "red-dwarf system",
+    note: "One of the Sun's closest stellar neighbors and a classic benchmark in nearby-star catalogs.",
+    caveat:
+      "No confirmed planets are surfaced for this system in the current atlas card set. This is a first-pass atlas note, not a permanent scientific claim.",
+    source_urls: ["https://science.nasa.gov/exoplanets/"],
+    planets: [],
+  },
+  {
+    id: "sirius",
+    name: "Sirius",
+    distance: "about 8.6 light-years",
+    type: "binary-star system",
+    note: "The brightest star system in Earth's night sky, pairing Sirius A with white dwarf Sirius B.",
+    caveat:
+      "No confirmed planets are surfaced for this system in the current atlas card set. This is a first-pass atlas note, not a permanent scientific claim.",
+    source_urls: ["https://science.nasa.gov/exoplanets/"],
+    planets: [],
+  },
+  {
+    id: "epsilon-eridani",
+    name: "Epsilon Eridani",
+    distance: "about 10.5 light-years",
+    type: "young K-type system",
+    note: "A nearby orange-dwarf system often discussed as a young analogue to our own.",
+    source_urls: ["https://exoplanetarchive.ipac.caltech.edu/overview/eps%20Eri"],
+    planets: [
+      {
+        name: "eps Eri b",
+        status: "confirmed",
+        detail: "Radial velocity / 2000",
+      },
+    ],
+  },
+  {
+    id: "61-cygni",
+    name: "61 Cygni",
+    distance: "about 11.4 light-years",
+    type: "binary-star system",
+    note: "A nearby pair of orange dwarfs well known for its high proper motion.",
+    caveat:
+      "No confirmed planets are surfaced for this system in the current atlas card set. This is a first-pass atlas note, not a permanent scientific claim.",
+    source_urls: ["https://science.nasa.gov/exoplanets/"],
+    planets: [],
+  },
+  {
+    id: "procyon",
+    name: "Procyon",
+    distance: "about 11.5 light-years",
+    type: "binary-star system",
+    note: "A bright nearby pair consisting of Procyon A and its white dwarf companion Procyon B.",
+    caveat:
+      "No confirmed planets are surfaced for this system in the current atlas card set. This is a first-pass atlas note, not a permanent scientific claim.",
+    source_urls: ["https://science.nasa.gov/exoplanets/"],
+    planets: [],
+  },
+  {
+    id: "epsilon-indi",
+    name: "Epsilon Indi",
+    distance: "about 11.8 light-years",
+    type: "triple system",
+    note: "Anchored by Epsilon Indi A, with the brown dwarf pair Epsilon Indi Ba and Bb farther out.",
+    source_urls: ["https://exoplanetarchive.ipac.caltech.edu/overview/eps%20Ind%20A"],
+    planets: [
+      {
+        name: "eps Ind A b",
+        status: "confirmed",
+        detail: "Epsilon Indi A / radial velocity / 2019",
+      },
+    ],
+  },
+  {
+    id: "tau-ceti",
+    name: "Tau Ceti",
+    distance: "about 11.9 light-years",
+    type: "Sun-like G-type system",
+    note: "Frequently used as a nearby comparison case in discussions of planetary systems around Sun-like stars.",
+    caveat:
+      "The NASA Exoplanet Archive overview checked on April 25, 2026 flags tau Cet g, h, and f as controversial, and tau Cet e as a false positive.",
+    source_urls: ["https://exoplanetarchive.ipac.caltech.edu/overview/tau%20Cet"],
+    planets: [
+      {
+        name: "tau Cet g",
+        status: "controversial",
+        detail: "Radial velocity / 2017",
+      },
+      {
+        name: "tau Cet h",
+        status: "controversial",
+        detail: "Radial velocity / 2017",
+      },
+      {
+        name: "tau Cet f",
+        status: "controversial",
+        detail: "Radial velocity / 2017",
+      },
+    ],
+  },
+  {
+    id: "trappist-1",
+    name: "TRAPPIST-1",
+    distance: "about 39.5 light-years",
+    type: "ultracool dwarf system",
+    note: "Notable for its compact family of seven known Earth-size planets.",
+    source_urls: ["https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1"],
+    planets: [
+      { name: "TRAPPIST-1 b", status: "confirmed", detail: "Transit / 2016" },
+      { name: "TRAPPIST-1 c", status: "confirmed", detail: "Transit / 2016" },
+      { name: "TRAPPIST-1 d", status: "confirmed", detail: "Transit / 2016" },
+      { name: "TRAPPIST-1 e", status: "confirmed", detail: "Transit / 2017" },
+      { name: "TRAPPIST-1 f", status: "confirmed", detail: "Transit / 2017" },
+      { name: "TRAPPIST-1 g", status: "confirmed", detail: "Transit / 2017" },
+      { name: "TRAPPIST-1 h", status: "confirmed", detail: "Transit / 2017" },
+    ],
+  },
+];
+
+const starSystemById = new Map(
+  KNOWN_STAR_SYSTEMS.map((system) => [system.id, system])
+);
 
 const refs = {
   heroSummary: document.querySelector("#hero-summary"),
@@ -680,32 +872,158 @@ function makeFact(label, value) {
 }
 
 function renderSources() {
+  const selectedStarSystem = getSelectedStarSystem();
   refs.sourcesPanel.innerHTML = `
-    <div class="panel-heading">
-      <div>
-        <p class="panel-label">Data Stack</p>
-        <h2>Public datasets behind this atlas</h2>
+    <section class="sources-block">
+      <div class="panel-heading">
+        <div>
+          <p class="panel-label">Data Stack</p>
+          <h2>Public datasets behind this atlas</h2>
+        </div>
       </div>
-    </div>
-    <p class="sources-intro">
-      Snapshot date: ${escapeHtml(
-        data.metadata.snapshot_date
-      )}. The current build uses official JPL and USGS tables for facts and system rosters, then layers in NASA mapping and image sources as future backfill targets.
-    </p>
-    <div class="sources-grid">
-      ${data.metadata.dataset_catalog
-        .map(
-          (dataset) => `
-            <article class="dataset-card">
-              <strong>${escapeHtml(dataset.title)}</strong>
-              <p>${escapeHtml(dataset.agency)}</p>
-              <p>${escapeHtml(dataset.role)}</p>
-              <p><a href="${dataset.url}" target="_blank" rel="noreferrer">${escapeHtml(dataset.url)}</a></p>
-            </article>
-          `
-        )
-        .join("")}
-    </div>
+      <p class="sources-intro">
+        Snapshot date: ${escapeHtml(
+          data.metadata.snapshot_date
+        )}. The current build uses official JPL and USGS tables for facts and system rosters, then layers in NASA mapping and image sources as future backfill targets. The star-system planet rosters below are curated from NASA Exoplanet Archive overview pages checked on April 25, 2026.
+      </p>
+      <div class="sources-grid">
+        ${data.metadata.dataset_catalog
+          .map(
+            (dataset) => `
+              <article class="dataset-card">
+                <strong>${escapeHtml(dataset.title)}</strong>
+                <p>${escapeHtml(dataset.agency)}</p>
+                <p>${escapeHtml(dataset.role)}</p>
+                <p><a href="${dataset.url}" target="_blank" rel="noreferrer">${escapeHtml(dataset.url)}</a></p>
+              </article>
+            `
+          )
+          .join("")}
+      </div>
+    </section>
+
+    <section class="star-systems-block">
+      <div class="panel-heading">
+        <div>
+          <p class="panel-label">Beyond The Atlas</p>
+          <h2>Known star systems</h2>
+        </div>
+      </div>
+      <p class="sources-intro">
+        This companion list is intentionally small and curated. It gives the solar system a wider neighborhood by naming a few nearby or especially famous star systems beyond the Sun.
+      </p>
+      <div class="star-system-grid">
+        ${KNOWN_STAR_SYSTEMS.map(makeStarSystemCard).join("")}
+      </div>
+      <section class="star-system-detail-card">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-label">Selected System</p>
+            <h2>${escapeHtml(selectedStarSystem.name)}</h2>
+          </div>
+          <p class="panel-caption">${escapeHtml(
+            summarizeStarSystemPlanets(selectedStarSystem)
+          )}</p>
+        </div>
+        <p class="star-system-detail-note">${escapeHtml(selectedStarSystem.note)}</p>
+        <div class="detail-tags">
+          <span>${escapeHtml(selectedStarSystem.type)}</span>
+          <span>${escapeHtml(selectedStarSystem.distance)}</span>
+          <span>${escapeHtml(summarizeStarSystemPlanets(selectedStarSystem))}</span>
+        </div>
+        <div class="planet-list">
+          ${
+            selectedStarSystem.planets.length
+              ? selectedStarSystem.planets.map(makePlanetListItem).join("")
+              : `<div class="star-system-empty">No confirmed planets are surfaced for this system in the current atlas snapshot.</div>`
+          }
+        </div>
+        ${
+          selectedStarSystem.caveat
+            ? `<p class="star-system-caveat">${escapeHtml(selectedStarSystem.caveat)}</p>`
+            : ""
+        }
+        <div class="source-chips">
+          ${selectedStarSystem.source_urls
+            .map(
+              (url) =>
+                `<a class="source-chip" href="${url}" target="_blank" rel="noreferrer">${escapeHtml(
+                  sourceLabelForUrl(url)
+                )}</a>`
+            )
+            .join("")}
+        </div>
+      </section>
+    </section>
+  `;
+
+  refs.sourcesPanel.querySelectorAll(".star-system-card").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.selectedStarSystemId = button.dataset.starSystemId;
+      renderSources();
+    });
+  });
+}
+
+function makeStarSystemCard(system) {
+  return `
+    <button
+      class="star-system-card ${state.selectedStarSystemId === system.id ? "active" : ""}"
+      type="button"
+      data-star-system-id="${system.id}"
+    >
+      <div class="star-system-header">
+        <strong>${escapeHtml(system.name)}</strong>
+        <span class="star-system-distance">${escapeHtml(system.distance)}</span>
+      </div>
+      <p class="star-system-type">${escapeHtml(system.type)}</p>
+      <p class="star-system-note">${escapeHtml(system.note)}</p>
+      <p class="star-system-summary">${escapeHtml(summarizeStarSystemPlanets(system))}</p>
+    </button>
+  `;
+}
+
+function getSelectedStarSystem() {
+  return starSystemById.get(state.selectedStarSystemId) || KNOWN_STAR_SYSTEMS[0];
+}
+
+function summarizeStarSystemPlanets(system) {
+  if (!system.planets.length) {
+    return "Planet list pending";
+  }
+
+  const counts = system.planets.reduce((acc, planet) => {
+    acc[planet.status] = (acc[planet.status] || 0) + 1;
+    return acc;
+  }, {});
+
+  const parts = [];
+  if (counts.recognized) parts.push(`${counts.recognized} listed planets`);
+  if (counts.confirmed) {
+    parts.push(
+      `${counts.confirmed} confirmed planet${counts.confirmed === 1 ? "" : "s"}`
+    );
+  }
+  if (counts.candidate) parts.push(`${counts.candidate} candidate${counts.candidate === 1 ? "" : "s"}`);
+  if (counts.controversial) {
+    parts.push(
+      `${counts.controversial} controversial planet${counts.controversial === 1 ? "" : "s"}`
+    );
+  }
+  return parts.join(", ");
+}
+
+function makePlanetListItem(planet) {
+  return `
+    <article class="planet-item">
+      <div class="planet-item-top">
+        <strong>${escapeHtml(planet.name)}</strong>
+        <span class="planet-status tone-${escapeHtml(planet.status)}">${escapeHtml(
+          planet.status
+        )}</span>
+      </div>
+      <p>${escapeHtml(planet.detail)}</p>
+    </article>
   `;
 }
 
@@ -1573,6 +1891,10 @@ function sourceLabelForUrl(url) {
   if (url.includes("/sats/phys_par")) return "JPL moon physics";
   if (url.includes("/sats/discovery")) return "JPL discovery";
   if (url.includes("planetarynames")) return "USGS naming";
+  if (url.includes("exoplanetarchive.ipac.caltech.edu")) return "NASA Exoplanet Archive";
+  if (url.includes("science.nasa.gov/solar-system")) return "NASA Solar System";
+  if (url.includes("science.nasa.gov/exoplanets")) return "NASA Exoplanets";
+  if (url.includes("science.nasa.gov/sun")) return "NASA Sun";
   return "Source";
 }
 

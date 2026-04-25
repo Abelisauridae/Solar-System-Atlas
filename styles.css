@@ -705,6 +705,8 @@ select:focus {
 .sources-panel {
   padding: 22px;
   margin-top: 18px;
+  display: grid;
+  gap: 26px;
 }
 
 .sources-grid {
@@ -736,6 +738,169 @@ select:focus {
 
 .sources-intro {
   max-width: 78ch;
+}
+
+.star-systems-block {
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.star-system-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.star-system-card {
+  appearance: none;
+  width: 100%;
+  padding: 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(113, 215, 255, 0.08), rgba(241, 179, 106, 0.04)),
+    rgba(3, 9, 17, 0.58);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.star-system-card:hover,
+.star-system-card.active {
+  transform: translateY(-1px);
+  border-color: rgba(113, 215, 255, 0.34);
+  background:
+    linear-gradient(180deg, rgba(113, 215, 255, 0.14), rgba(241, 179, 106, 0.05)),
+    rgba(5, 12, 22, 0.82);
+}
+
+.star-system-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.star-system-header strong {
+  font-size: 1.02rem;
+}
+
+.star-system-distance {
+  color: var(--accent-cool);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.star-system-type,
+.star-system-note {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}
+
+.star-system-type {
+  color: var(--soft);
+}
+
+.star-system-note {
+  color: var(--muted);
+}
+
+.star-system-summary {
+  margin: 12px 0 0;
+  color: var(--accent-cool);
+  font-size: 0.9rem;
+}
+
+.star-system-detail-card {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(241, 179, 106, 0.08), rgba(113, 215, 255, 0.04)),
+    rgba(3, 9, 17, 0.62);
+}
+
+.star-system-detail-note,
+.star-system-caveat {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.star-system-detail-note {
+  color: var(--soft);
+}
+
+.star-system-caveat {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.planet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.planet-item {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 12, 22, 0.62);
+}
+
+.planet-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+
+.planet-item strong {
+  font-size: 0.98rem;
+}
+
+.planet-item p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.planet-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.planet-status.tone-recognized,
+.planet-status.tone-confirmed {
+  background: rgba(113, 215, 255, 0.14);
+  color: #a9edff;
+}
+
+.planet-status.tone-candidate {
+  background: rgba(241, 179, 106, 0.14);
+  color: #ffd8a3;
+}
+
+.planet-status.tone-controversial {
+  background: rgba(255, 149, 149, 0.14);
+  color: #ffbbbb;
+}
+
+.star-system-empty {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+  background: rgba(5, 12, 22, 0.4);
 }
 
 @keyframes rise-in {
